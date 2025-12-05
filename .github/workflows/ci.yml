@@ -22,17 +22,17 @@ jobs:
     - name: Log in to Docker Hub
       uses: docker/login-action@v2
       with:
-        username: ${{ secrets.DOCKER_USERNAME }}
-        password: ${{ secrets.DOCKER_TOKEN }}
+        username: ${{ secrets.DOCKER_USERNAME }}  # Đăng nhập với username từ secrets
+        password: ${{ secrets.DOCKER_TOKEN }}     # Đăng nhập với token từ secrets
 
     # 4. Build và push Docker image lên Docker Hub
     - name: Build and push Docker image
       uses: docker/build-push-action@v2
       with:
-        context: .
-        push: true
+        context: .  # Đảm bảo Docker build từ thư mục gốc repo (nơi có Dockerfile)
+        push: true  # Push image lên Docker Hub
         tags: tuanxomlen/ecommerce-backend:latest  # Thay tuanxomlen/ecommerce-backend bằng repo của bạn
 
     # 5. Kiểm tra Docker image đã được push lên Docker Hub
     - name: Verify image push
-      run: docker images | grep "tuanxomlen/ecommerce-backend"
+      run: docker images | grep "tuanxomlen/ecommerce-backend"  # Kiểm tra image đã có trên local
