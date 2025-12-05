@@ -1,16 +1,13 @@
-FROM node:lts
+FROM node:18
 
-WORKDIR /usr/src/app
+WORKDIR /app
 
 COPY package*.json ./
-
-ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
-
 RUN npm install
 
 COPY . .
 
-RUN npm run build
+RUN mkdir -p /app/logs
 
 EXPOSE 3000
 
